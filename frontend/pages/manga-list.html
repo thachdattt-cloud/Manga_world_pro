@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh Sách Manga - MangaWorld</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    .filter-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
+    .filter-bar select, .filter-bar input { padding: 8px 14px; background: var(--dark-3); border: 2px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 13px; outline: none; }
+    .filter-bar select:focus, .filter-bar input:focus { border-color: var(--primary); }
+    .filter-bar select option { background: var(--dark-2); }
+    .btn-filter { padding: 8px 20px; background: var(--primary); border: none; border-radius: 8px; color: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-top-inner">
+        <div class="ticker-wrap">
+          <span class="ticker-label">MỚI</span>
+          <span class="ticker-text">One Piece Ch.1120 ✦ Demon Slayer Ch.210 ✦ Jujutsu Kaisen Ch.265 ✦ Blue Lock Ch.285</span>
+        </div>
+        <div><a href="./pages/favorites.html">Yêu thích</a></div>
+      </div>
+    </div>
+    <div class="header-main">
+      <a href="./index.html" class="site-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">MANGA<span>WORLD</span></div>
+      </a>
+      <div class="header-search">
+        <input type="text" placeholder="Tìm kiếm manga..." />
+        <button class="search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions" id="header-auth"></div>
+    </div>
+    <nav class="header-nav">
+      <div class="header-nav-inner">
+        <a href="./index.html" class="nav-link">Trang Chủ</a>
+        <a href="./pages/manga-list.html" class="nav-link active">Tất Cả Manga</a>
+        <a href="./pages/manga-list.html?status=ongoing" class="nav-link">Đang Ra <span class="badge">HOT</span></a>
+        <a href="./pages/manga-list.html?status=completed" class="nav-link">Hoàn Thành</a>
+        <a href="./pages/top.html" class="nav-link nav-hot">★ Top Manga</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="section-header">
+      <h2 class="section-title" id="page-title">Tất Cả Manga</h2>
+    </div>
+
+    <!-- Bộ lọc -->
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Tìm tên manga..." />
+      <select id="genre-select">
+        <option value="">Tất cả thể loại</option>
+        <option value="action">Action</option>
+        <option value="fantasy">Fantasy</option>
+        <option value="romance">Romance</option>
+        <option value="shounen">Shounen</option>
+        <option value="seinen">Seinen</option>
+        <option value="isekai">Isekai</option>
+        <option value="horror">Horror</option>
+        <option value="comedy">Comedy</option>
+        <option value="sports">Sports</option>
+      </select>
+      <select id="status-select">
+        <option value="">Tất cả trạng thái</option>
+        <option value="ongoing">Đang ra</option>
+        <option value="completed">Hoàn thành</option>
+      </select>
+      <button class="btn-filter" onclick="applyFilter()">Lọc</button>
+    </div>
+
+    <div class="manga-grid" id="manga-list">
+      <div class="loading"><div class="spinner"></div>Đang tải...</div>
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 <span>MangaWorld</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentPage = 1;
+
+    function getFilters() {
+      return {
+        search: document.getElementById('search-input').value.trim() || params.get('search') || '',
+        genre:  document.getElementById('genre-select').value  || params.get('genre')  || '',
+        status: document.getElementById('status-select').value || params.get('status') || '',
+      };
+    }
+
+    function applyFilter() { currentPage = 1; loadManga(); }
+
+    async function loadManga(page = currentPage) {
+      const { search, genre, status } = getFilters();
+      let query = `?page=${page}&limit=18`;
+      if (search) query += `&search=${encodeURIComponent(search)}`;
+      if (genre)  query += `&genre=${genre}`;
+      if (status) query += `&status=${status}`;
+
+      const el = document.getElementById('manga-list');
+      el.innerHTML = '<div class="loading"><div class="spinner"></div>Đang tải...</div>';
+
+      try {
+        const res = await request(`/mangas${query}`);
+        if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Không tìm thấy manga nào</p>'; return; }
+        el.innerHTML = res.data.map(renderMangaCard).join('');
+        renderPagination(res.pagination, (p) => { currentPage = p; loadManga(p); });
+      } catch (e) {
+        el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Không thể tải dữ liệu</p>';
+      }
+    }
+
+    // Set giá trị filter từ URL
+    if (params.get('search')) document.getElementById('search-input').value = params.get('search');
+    if (params.get('genre'))  document.getElementById('genre-select').value  = params.get('genre');
+    if (params.get('status')) document.getElementById('status-select').value = params.get('status');
+    if (params.get('status') === 'ongoing')   document.getElementById('page-title').textContent = 'Manga Đang Ra';
+    if (params.get('status') === 'completed') document.getElementById('page-title').textContent = 'Manga Hoàn Thành';
+
+    loadManga();
+  </script>
+</body>
+</html>

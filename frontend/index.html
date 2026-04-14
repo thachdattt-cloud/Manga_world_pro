@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangaWorld - Đọc Manga Online</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-top-inner">
+        <div class="ticker-wrap">
+          <span class="ticker-label">MỚI</span>
+          <span class="ticker-text">One Piece Ch.1120 ✦ Demon Slayer Ch.210 ✦ Jujutsu Kaisen Ch.265 ✦ Blue Lock Ch.285</span>
+        </div>
+        <div>
+          <a href="./pages/favorites.html">Yêu thích</a>
+          <a href="#">Lịch sử</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <a href="./index.html" class="site-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">MANGA<span>WORLD</span></div>
+      </a>
+      <div class="header-search">
+        <input type="text" placeholder="Tìm kiếm manga, tác giả, thể loại..." />
+        <button class="search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions" id="header-auth"></div>
+    </div>
+    <nav class="header-nav">
+      <div class="header-nav-inner">
+        <a href="./index.html" class="nav-link active">Trang Chủ</a>
+        <a href="./pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
+        <a href="./pages/manga-list.html?status=ongoing" class="nav-link">Đang Ra <span class="badge">HOT</span></a>
+        <a href="./pages/manga-list.html?status=completed" class="nav-link">Hoàn Thành</a>
+        <a href="./pages/top.html" class="nav-link nav-hot">★ Top Manga</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="site-main">
+
+    <!-- Top Manga -->
+    <div class="section-header">
+      <h2 class="section-title">🔥 Top Manga</h2>
+      <a href="./pages/top.html" class="view-all">Xem tất cả →</a>
+    </div>
+    <div class="manga-grid" id="top-manga">
+      <div class="loading"><div class="spinner"></div>Đang tải...</div>
+    </div>
+
+    <!-- Mới cập nhật -->
+    <div class="section-header">
+      <h2 class="section-title">🆕 Mới Cập Nhật</h2>
+      <a href="./pages/manga-list.html" class="view-all">Xem tất cả →</a>
+    </div>
+    <div class="manga-grid" id="new-manga">
+      <div class="loading"><div class="spinner"></div>Đang tải...</div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand footer-col">
+        <span class="logo-text">MANGA<span style="color:var(--accent)">WORLD</span></span>
+        <p>Thế giới manga lớn nhất Việt Nam. Đọc truyện tranh miễn phí, cập nhật nhanh nhất.</p>
+        <div class="footer-stats">
+          <div><span class="footer-stat-num">12K+</span><span class="footer-stat-label">Bộ Truyện</span></div>
+          <div><span class="footer-stat-num">500K</span><span class="footer-stat-label">Độc Giả</span></div>
+          <div><span class="footer-stat-num">99M+</span><span class="footer-stat-label">Lượt Đọc</span></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link">FB</a>
+          <a href="#" class="social-link">TW</a>
+          <a href="#" class="social-link">DC</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Thể Loại</h4>
+        <ul>
+          <li><a href="./pages/manga-list.html?genre=action">Action</a></li>
+          <li><a href="./pages/manga-list.html?genre=fantasy">Fantasy</a></li>
+          <li><a href="./pages/manga-list.html?genre=romance">Romance</a></li>
+          <li><a href="./pages/manga-list.html?genre=shounen">Shounen</a></li>
+          <li><a href="./pages/manga-list.html?genre=isekai">Isekai</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Khám Phá</h4>
+        <ul>
+          <li><a href="./pages/manga-list.html">Tất Cả Manga</a></li>
+          <li><a href="./pages/top.html">Top Manga</a></li>
+          <li><a href="./pages/manga-list.html?status=completed">Đã Hoàn Thành</a></li>
+          <li><a href="./pages/favorites.html">Yêu Thích</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="#">Giới Thiệu</a></li>
+          <li><a href="#">Liên Hệ</a></li>
+          <li><a href="#">Báo Lỗi</a></li>
+          <li><a href="#">DMCA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>© 2024 <span>MangaWorld</span>. Tất cả manga thuộc quyền của tác giả và nhà xuất bản.</p>
+        <div class="footer-tags">
+          <a href="#" class="footer-tag">Action</a>
+          <a href="#" class="footer-tag">Fantasy</a>
+          <a href="#" class="footer-tag">Romance</a>
+          <a href="#" class="footer-tag">Shounen</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    async function loadTopManga() {
+      try {
+        const res = await request('/mangas/top?limit=6');
+        const el  = document.getElementById('top-manga');
+        if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted)">Chưa có manga nào</p>'; return; }
+        el.innerHTML = res.data.map(renderMangaCard).join('');
+      } catch (e) {
+        document.getElementById('top-manga').innerHTML = '<p style="color:var(--text-muted)">Không thể tải dữ liệu</p>';
+      }
+    }
+
+    async function loadNewManga() {
+      try {
+        const res = await request('/mangas?limit=12');
+        const el  = document.getElementById('new-manga');
+        if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted)">Chưa có manga nào</p>'; return; }
+        el.innerHTML = res.data.map(renderMangaCard).join('');
+      } catch (e) {
+        document.getElementById('new-manga').innerHTML = '<p style="color:var(--text-muted)">Không thể tải dữ liệu</p>';
+      }
+    }
+
+    loadTopManga();
+    loadNewManga();
+  </script>
+  <script src="./js/config.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

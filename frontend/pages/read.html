@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đọc Manga - MangaWorld</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    body { background: #000; }
+    .reader-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.95); border-bottom: 2px solid var(--primary); padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+    .reader-title { flex: 1; font-size: 14px; font-weight: 700; }
+    .reader-title span { color: var(--text-muted); font-weight: 400; }
+    .chapter-nav { display: flex; align-items: center; gap: 8px; }
+    .btn-nav { padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; font-family: var(--font-body); }
+    .btn-nav:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-nav:disabled { opacity: .4; cursor: not-allowed; }
+    .chapter-select { padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-family: var(--font-body); font-size: 12px; outline: none; }
+    .reader-main { padding-top: 60px; padding-bottom: 80px; display: flex; flex-direction: column; align-items: center; }
+    .reader-pages { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 4px; }
+    .reader-pages img { width: 100%; display: block; }
+    .reader-footer { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.95); border-top: 2px solid var(--primary); padding: 12px 20px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .btn-back-manga { padding: 8px 20px; border: 2px solid var(--border); background: transparent; color: var(--text); border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font-body); }
+    .btn-back-manga:hover { border-color: var(--primary); color: var(--primary); }
+    .loading-reader { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Reader Header -->
+  <div class="reader-header">
+    <a href="./index.html" class="site-logo" style="flex-shrink:0">
+      <div class="logo-icon" style="width:32px;height:32px;font-size:16px">M</div>
+    </a>
+    <div class="reader-title" id="reader-title">Đang tải...</div>
+    <div class="chapter-nav">
+      <button class="btn-nav" id="btn-prev" onclick="prevChapter()" disabled>◀ Trước</button>
+      <select class="chapter-select" id="chapter-select" onchange="goToChapter(this.value)"></select>
+      <button class="btn-nav" id="btn-next" onclick="nextChapter()">Sau ▶</button>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <main class="reader-main">
+    <div class="reader-pages" id="reader-pages">
+      <div class="loading-reader"><div class="spinner"></div><p>Đang tải chapter...</p></div>
+    </div>
+  </main>
+
+  <!-- Reader Footer -->
+  <div class="reader-footer">
+    <button class="btn-nav" id="btn-prev-2" onclick="prevChapter()" disabled>◀ Chapter Trước</button>
+    <button class="btn-back-manga" id="btn-back" onclick="goBack()">📚 Về Trang Manga</button>
+    <button class="btn-nav" id="btn-next-2" onclick="nextChapter()">Chapter Sau ▶</button>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script>
+    const params     = new URLSearchParams(window.location.search);
+    const chapterId  = params.get('id');
+    let allChapters  = [];
+    let currentIndex = 0;
+    let mangaSlug    = '';
+
+    async function loadChapter() {
+      if (!chapterId) { window.location.href = '/index.html'; return; }
+      try {
+        const res = await request(`/chapters/${chapterId}`);
+        const ch  = res.data;
+        mangaSlug = ch.manga.slug;
+
+        document.title = `${ch.manga.title} - Chapter ${ch.chapterNumber} | MangaWorld`;
+        document.getElementById('reader-title').innerHTML =
+          `<a href="/pages/manga-detail.html?slug=${ch.manga.slug}" style="color:var(--accent)">${ch.manga.title}</a>
+           <span> / Chapter ${ch.chapterNumber}</span>`;
+
+        // Render ảnh
+        const pagesEl = document.getElementById('reader-pages');
+        if (!ch.images || !ch.images.length) {
+          pagesEl.innerHTML = '<div class="loading-reader"><p style="color:var(--text-muted)">Chapter này chưa có ảnh</p></div>';
+        } else {
+          pagesEl.innerHTML = ch.images.map((img, i) =>
+            `<img src="${img}" alt="Trang ${i+1}" loading="lazy" onerror="this.src='https://picsum.photos/800/1200?random=${i}'">`
+          ).join('');
+        }
+
+        // Load danh sách chapter
+        await loadChapterList(ch.manga._id, ch.chapterNumber);
+      } catch (e) {
+        document.getElementById('reader-pages').innerHTML =
+          '<div class="loading-reader"><p style="color:var(--text-muted)">Không thể tải chapter</p></div>';
+      }
+    }
+
+    async function loadChapterList(mangaId, currentNum) {
+      try {
+        const res = await request(`/mangas/${mangaId}/chapters`);
+        allChapters  = res.data.reverse(); // tăng dần
+        currentIndex = allChapters.findIndex(c => c.chapterNumber === currentNum);
+
+        const select = document.getElementById('chapter-select');
+        select.innerHTML = allChapters.map((c, i) =>
+          `<option value="${c._id}" ${i === currentIndex ? 'selected' : ''}>Chapter ${c.chapterNumber}</option>`
+        ).join('');
+
+        updateNavButtons();
+      } catch (e) {}
+    }
+
+    function updateNavButtons() {
+      const hasPrev = currentIndex > 0;
+      const hasNext = currentIndex < allChapters.length - 1;
+      document.getElementById('btn-prev').disabled  = !hasPrev;
+      document.getElementById('btn-prev-2').disabled = !hasPrev;
+      document.getElementById('btn-next').disabled  = !hasNext;
+      document.getElementById('btn-next-2').disabled = !hasNext;
+    }
+
+    function prevChapter() {
+      if (currentIndex > 0) window.location.href = `/pages/read.html?id=${allChapters[currentIndex - 1]._id}`;
+    }
+
+    function nextChapter() {
+      if (currentIndex < allChapters.length - 1) window.location.href = `/pages/read.html?id=${allChapters[currentIndex + 1]._id}`;
+    }
+
+    function goToChapter(id) { window.location.href = `/pages/read.html?id=${id}`; }
+
+    function goBack() {
+      if (mangaSlug) window.location.href = `/pages/manga-detail.html?slug=${mangaSlug}`;
+      else window.location.href = '/index.html';
+    }
+
+    loadChapter();
+  </script>
+</body>
+</html>

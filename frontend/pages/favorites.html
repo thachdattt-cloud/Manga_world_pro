@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manga Yêu Thích - MangaWorld</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <a href="./index.html" class="site-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">MANGA<span>WORLD</span></div>
+      </a>
+      <div class="header-actions" id="header-auth"></div>
+    </div>
+    <nav class="header-nav">
+      <div class="header-nav-inner">
+        <a href="./index.html" class="nav-link">Trang Chủ</a>
+        <a href="./pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
+        <a href="./pages/favorites.html" class="nav-link active">♡ Yêu Thích</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div class="section-header">
+      <h2 class="section-title">♡ Manga Yêu Thích</h2>
+    </div>
+    <div class="manga-grid" id="fav-list">
+      <div class="loading"><div class="spinner"></div>Đang tải...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner"><p>© 2024 <span>MangaWorld</span></p></div>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+  <script>
+    async function loadFavorites() {
+      const el = document.getElementById('fav-list');
+      if (!getToken()) {
+        el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Vui lòng <a href="/pages/login.html" style="color:var(--primary)">đăng nhập</a> để xem danh sách yêu thích</p>';
+        return;
+      }
+      try {
+        const res = await request('/users/favorites');
+        if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Bạn chưa yêu thích manga nào</p>'; return; }
+        el.innerHTML = res.data.map(renderMangaCard).join('');
+      } catch (e) {
+        el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Không thể tải dữ liệu</p>';
+      }
+    }
+    loadFavorites();
+  </script>
+</body>
+</html>

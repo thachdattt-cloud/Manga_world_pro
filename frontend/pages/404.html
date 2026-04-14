@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Không Tìm Thấy | MangaWorld</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .not-found { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; text-align: center; gap: 16px; }
+    .not-found-code { font-family: var(--font-title); font-size: 120px; color: var(--primary); letter-spacing: 4px; line-height: 1; text-shadow: 6px 6px 0 var(--primary-dark); }
+    .not-found h2 { font-family: var(--font-title); font-size: 28px; letter-spacing: 2px; }
+    .not-found p { color: var(--text-muted); font-size: 15px; }
+    .btn-home { margin-top: 8px; padding: 12px 32px; background: var(--primary); border: none; border-radius: 8px; color: #fff; font-family: var(--font-title); font-size: 20px; letter-spacing: 1px; cursor: pointer; box-shadow: 3px 3px 0 var(--primary-dark); }
+    .btn-home:hover { transform: translate(-1px,-1px); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <a href="./index.html" class="site-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">MANGA<span>WORLD</span></div>
+      </a>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="not-found">
+      <div class="not-found-code">404</div>
+      <h2>Trang Không Tồn Tại</h2>
+      <p>Trang bạn tìm kiếm đã bị xóa hoặc không tồn tại.</p>
+      <button class="btn-home" onclick="window.location.href='/index.html'">🏠 Về Trang Chủ</button>
+    </div>
+  </main>
+</body>
+</html>

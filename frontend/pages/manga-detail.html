@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi Tiết Manga - MangaWorld</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    .manga-detail { display: grid; grid-template-columns: 260px 1fr; gap: 32px; margin-bottom: 40px; }
+    .detail-cover { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 10px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; }
+    .detail-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    .detail-info h1 { font-family: var(--font-title); font-size: 36px; letter-spacing: 1px; margin-bottom: 8px; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .meta-tag { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .meta-tag.genre { color: var(--accent); border-color: var(--accent); }
+    .detail-desc { font-size: 14px; line-height: 1.8; color: var(--text-muted); margin-bottom: 20px; }
+    .detail-stats { display: flex; gap: 24px; margin-bottom: 20px; }
+    .stat-item { text-align: center; }
+    .stat-num  { font-family: var(--font-title); font-size: 22px; color: var(--primary); display: block; }
+    .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .detail-actions { display: flex; gap: 12px; }
+    .btn-read { padding: 12px 28px; background: var(--primary); border: none; border-radius: 8px; color: #fff; font-family: var(--font-title); font-size: 18px; letter-spacing: 1px; cursor: pointer; box-shadow: 3px 3px 0 var(--primary-dark); transition: all .2s; }
+    .btn-read:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--primary-dark); }
+    .btn-fav { padding: 12px 20px; border: 2px solid var(--border); background: transparent; color: var(--text); border-radius: 8px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; }
+    .btn-fav:hover, .btn-fav.active { border-color: var(--accent); color: var(--accent); }
+    .chapter-list { background: var(--surface); border-radius: 10px; padding: 20px; margin-bottom: 32px; }
+    .chapter-list h2 { font-family: var(--font-title); font-size: 22px; margin-bottom: 16px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    .chapter-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 6px; cursor: pointer; transition: background .2s; }
+    .chapter-item:hover { background: var(--surface-2); }
+    .chapter-num { font-size: 14px; font-weight: 700; }
+    .chapter-date { font-size: 12px; color: var(--text-muted); }
+    .comments-section { margin-bottom: 32px; }
+    .comments-section h2 { font-family: var(--font-title); font-size: 22px; margin-bottom: 16px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    .comment-form { display: flex; gap: 12px; margin-bottom: 20px; }
+    .comment-form input { flex: 1; padding: 10px 16px; background: var(--dark-3); border: 2px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none; }
+    .comment-form input:focus { border-color: var(--primary); }
+    .btn-comment { padding: 10px 20px; background: var(--primary); border: none; border-radius: 8px; color: #fff; font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .comment-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .comment-avatar { width: 36px; height: 36px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #fff; flex-shrink: 0; }
+    .comment-body { flex: 1; }
+    .comment-user { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .comment-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .comment-date { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .btn-del-comment { background: none; border: none; color: var(--text-muted); font-size: 11px; cursor: pointer; padding: 0; }
+    .btn-del-comment:hover { color: var(--primary); }
+    @media(max-width:768px) { .manga-detail { grid-template-columns: 1fr; } .detail-cover { max-width: 200px; } }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-main">
+      <a href="./index.html" class="site-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">MANGA<span>WORLD</span></div>
+      </a>
+      <div class="header-search">
+        <input type="text" placeholder="Tìm kiếm manga..." />
+        <button class="search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-actions" id="header-auth"></div>
+    </div>
+    <nav class="header-nav">
+      <div class="header-nav-inner">
+        <a href="./index.html" class="nav-link">Trang Chủ</a>
+        <a href="./pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
+        <a href="./pages/top.html" class="nav-link nav-hot">★ Top Manga</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <div id="manga-detail-content">
+      <div class="loading"><div class="spinner"></div>Đang tải...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner"><p>© 2024 <span>MangaWorld</span></p></div>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
+  <script>
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    let manga = null;
+
+    async function loadManga() {
+      if (!slug) { window.location.href = '/index.html'; return; }
+      try {
+        const res = await request(`/mangas/${slug}`);
+        manga = res.data;
+        document.title = `${manga.title} - MangaWorld`;
+        renderDetail();
+        loadChapters();
+        loadComments();
+      } catch (e) {
+        document.getElementById('manga-detail-content').innerHTML = '<p style="color:var(--text-muted)">Không tìm thấy manga</p>';
+      }
+    }
+
+    function renderDetail() {
+      const user = getUser();
+      document.getElementById('manga-detail-content').innerHTML = `
+        <div class="manga-detail">
+          <div class="detail-cover">
+            ${manga.cover ? `<img src="${manga.cover}" alt="${manga.title}">` : manga.title}
+          </div>
+          <div class="detail-info">
+            <h1>${manga.title}</h1>
+            <div class="detail-meta">
+              <span class="meta-tag status-${manga.status} status-badge">${manga.status === 'ongoing' ? 'Đang ra' : 'Hoàn thành'}</span>
+              <span class="meta-tag">Tác giả: ${manga.author}</span>
+              ${manga.genres.map(g => `<span class="meta-tag genre">${g}</span>`).join('')}
+            </div>
+            <div class="detail-stats">
+              <div class="stat-item"><span class="stat-num">${(manga.views/1000).toFixed(1)}K</span><span class="stat-label">Lượt Xem</span></div>
+              <div class="stat-item"><span class="stat-num">${manga.rating}/10</span><span class="stat-label">Đánh Giá</span></div>
+            </div>
+            <p class="detail-desc">${manga.description || 'Đang cập nhật mô tả...'}</p>
+            <div class="detail-actions">
+              <button class="btn-read" id="btn-read-first">📖 Đọc Ngay</button>
+              ${user ? `<button class="btn-fav" id="btn-fav" onclick="toggleFav()">♡ Yêu Thích</button>` : ''}
+            </div>
+          </div>
+        </div>
+        <div id="chapters-section"></div>
+        <div id="comments-section" class="comments-section"></div>
+      `;
+    }
+
+    async function loadChapters() {
+      try {
+        const res = await request(`/mangas/${manga._id}/chapters`);
+        const el  = document.getElementById('chapters-section');
+        if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted)">Chưa có chapter nào</p>'; return; }
+
+        document.getElementById('btn-read-first').onclick = () => {
+          window.location.href = `/pages/read.html?id=${res.data[res.data.length - 1]._id}`;
+        };
+
+        el.innerHTML = `
+          <div class="chapter-list">
+            <h2>📚 Danh Sách Chapter (${res.data.length})</h2>
+            ${res.data.map(c => `
+              <div class="chapter-item" onclick="window.location.href='/pages/read.html?id=${c._id}'">
+                <span class="chapter-num">Chapter ${c.chapterNumber} ${c.title ? '- ' + c.title : ''}</span>
+                <span class="chapter-date">${new Date(c.createdAt).toLocaleDateString('vi-VN')}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } catch (e) {}
+    }
+
+    async function loadComments() {
+      const user = getUser();
+      try {
+        const res = await request(`/mangas/${manga._id}/comments`);
+        const el  = document.getElementById('comments-section');
+        el.innerHTML = `
+          <h2>💬 Bình Luận (${res.data.length})</h2>
+          ${user ? `
+            <div class="comment-form">
+              <input type="text" id="comment-input" placeholder="Nhập bình luận..." />
+              <button class="btn-comment" onclick="postComment()">Gửi</button>
+            </div>
+          ` : `<p style="color:var(--text-muted);margin-bottom:16px"><a href="/pages/login.html" style="color:var(--primary)">Đăng nhập</a> để bình luận</p>`}
+          <div id="comment-list">
+            ${res.data.length ? res.data.map(renderComment).join('') : '<p style="color:var(--text-muted)">Chưa có bình luận nào</p>'}
+          </div>
+        `;
+      } catch (e) {}
+    }
+
+    function renderComment(c) {
+      const user = getUser();
+      const isOwner = user && (user._id === c.user._id || user.role === 'admin');
+      return `
+        <div class="comment-item" id="cmt-${c._id}">
+          <div class="comment-avatar">${c.user.username[0].toUpperCase()}</div>
+          <div class="comment-body">
+            <div class="comment-user">${c.user.username}</div>
+            <div class="comment-text">${c.content}</div>
+            <div class="comment-date">
+              ${new Date(c.createdAt).toLocaleDateString('vi-VN')}
+              ${isOwner ? `<button class="btn-del-comment" onclick="deleteComment('${c._id}')">· Xóa</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function postComment() {
+      const input = document.getElementById('comment-input');
+      const content = input.value.trim();
+      if (!content) return;
+      try {
+        const res = await request(`/mangas/${manga._id}/comments`, {
+          method: 'POST',
+          body: JSON.stringify({ content }),
+        });
+        input.value = '';
+        const list = document.getElementById('comment-list');
+        list.insertAdjacentHTML('afterbegin', renderComment(res.data));
+        showToast('Bình luận thành công!');
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function deleteComment(id) {
+      if (!confirm('Xóa bình luận này?')) return;
+      try {
+        await request(`/comments/${id}`, { method: 'DELETE' });
+        document.getElementById(`cmt-${id}`).remove();
+        showToast('Đã xóa bình luận');
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function toggleFav() {
+      try {
+        const res = await request(`/users/favorites/${manga._id}`, { method: 'PUT' });
+        const btn = document.getElementById('btn-fav');
+        btn.classList.toggle('active');
+        showToast(res.message);
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    loadManga();
+  </script>
+</body>
+</html>
