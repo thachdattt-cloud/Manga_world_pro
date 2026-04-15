@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đăng Ký - MangaWorld</title>
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="../css/style.css" />
   <style>
-    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--dark); }
     .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 40px; width: 100%; max-width: 420px; }
     .auth-logo { text-align: center; margin-bottom: 28px; }
     .auth-logo .logo-text { font-family: var(--font-title); font-size: 32px; color: #fff; text-shadow: 3px 3px 0 var(--primary); }
@@ -14,7 +14,7 @@
     .auth-card h2 { font-family: var(--font-title); font-size: 24px; text-align: center; margin-bottom: 24px; letter-spacing: 1px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
-    .form-group input { width: 100%; padding: 10px 16px; background: var(--dark-3); border: 2px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color .2s; }
+    .form-group input { width: 100%; padding: 10px 16px; background: var(--dark-3); border: 2px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none; transition: border-color .2s; box-sizing: border-box; }
     .form-group input:focus { border-color: var(--primary); }
     .btn-submit { width: 100%; padding: 12px; background: var(--primary); border: none; border-radius: 8px; color: #fff; font-family: var(--font-title); font-size: 20px; letter-spacing: 1px; cursor: pointer; box-shadow: 3px 3px 0 var(--primary-dark); transition: all .2s; margin-top: 8px; }
     .btn-submit:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--primary-dark); }
@@ -27,7 +27,7 @@
   <div class="auth-page">
     <div class="auth-card">
       <div class="auth-logo">
-        <a href="./index.html" class="logo-text">MANGA<span>WORLD</span></a>
+        <a href="../index.html" class="logo-text">MANGA<span>WORLD</span></a>
       </div>
       <h2>Đăng Ký</h2>
       <div class="error-msg" id="error-msg"></div>
@@ -44,13 +44,13 @@
         <input type="password" id="password" placeholder="Tối thiểu 6 ký tự..." />
       </div>
       <button class="btn-submit" onclick="register()">Đăng Ký</button>
-      <div class="auth-switch">Đã có tài khoản? <a href="./pages/login.html">Đăng nhập</a></div>
+      <div class="auth-switch">Đã có tài khoản? <a href="../pages/login.html">Đăng nhập</a></div>
     </div>
   </div>
 
-  <script src="./js/config.js"></script>
+  <script src="../js/config.js"></script>
   <script>
-    if (getToken()) window.location.href = '/index.html';
+    if (getToken()) window.location.href = '../index.html';
 
     async function register() {
       const username = document.getElementById('username').value.trim();
@@ -68,12 +68,14 @@
           body: JSON.stringify({ username, email, password }),
         });
         setAuth(res.data);
-        window.location.href = '/index.html';
+        window.location.href = '../index.html';
       } catch (e) {
         errEl.textContent = e.message;
         errEl.style.display = 'block';
       }
     }
+
+    document.addEventListener('keypress', (e) => { if (e.key === 'Enter') register(); });
   </script>
 </body>
 </html>

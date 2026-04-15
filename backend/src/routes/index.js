@@ -15,6 +15,7 @@ router.get('/auth/me',        protect, authController.getMe);
 
 // ==================== MANGA ====================
 router.get('/mangas',          mangaController.getAll);
+// QUAN TRỌNG: /mangas/top phải đứng TRƯỚC /mangas/:slug
 router.get('/mangas/top',      mangaController.getTop);
 router.get('/mangas/:slug',    mangaController.getOne);
 router.post('/mangas',         protect, adminOnly, mangaController.create);
@@ -33,8 +34,8 @@ router.post('/mangas/:mangaId/comments', protect, commentController.create);
 router.delete('/comments/:id',           protect, commentController.remove);
 
 // ==================== USER ====================
-router.get('/users',                          protect, adminOnly, userController.getAll);
-router.get('/users/favorites',                protect, userController.getFavorites);
-router.put('/users/favorites/:mangaId',       protect, userController.toggleFavorite);
+router.get('/users',                    protect, adminOnly, userController.getAll);
+router.get('/users/favorites',          protect, userController.getFavorites);
+router.put('/users/favorites/:mangaId', protect, userController.toggleFavorite);
 
 module.exports = router;

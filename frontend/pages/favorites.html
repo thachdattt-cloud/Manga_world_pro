@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manga Yêu Thích - MangaWorld</title>
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="header-main">
-      <a href="./index.html" class="site-logo">
+      <a href="../index.html" class="site-logo">
         <div class="logo-icon">M</div>
         <div class="logo-text">MANGA<span>WORLD</span></div>
       </a>
@@ -17,9 +17,9 @@
     </div>
     <nav class="header-nav">
       <div class="header-nav-inner">
-        <a href="./index.html" class="nav-link">Trang Chủ</a>
-        <a href="./pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
-        <a href="./pages/favorites.html" class="nav-link active">♡ Yêu Thích</a>
+        <a href="../index.html" class="nav-link">Trang Chủ</a>
+        <a href="../pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
+        <a href="../pages/favorites.html" class="nav-link active">♡ Yêu Thích</a>
       </div>
     </nav>
   </header>
@@ -39,13 +39,13 @@
     </div>
   </footer>
 
-  <script src="./js/config.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
   <script>
     async function loadFavorites() {
       const el = document.getElementById('fav-list');
       if (!getToken()) {
-        el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Vui lòng <a href="/pages/login.html" style="color:var(--primary)">đăng nhập</a> để xem danh sách yêu thích</p>';
+        el.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1">Vui lòng <a href="../pages/login.html" style="color:var(--primary)">đăng nhập</a> để xem danh sách yêu thích</p>';
         return;
       }
       try {

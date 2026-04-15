@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đọc Manga - MangaWorld</title>
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="../css/style.css" />
   <style>
     body { background: #000; }
     .reader-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(0,0,0,0.95); border-bottom: 2px solid var(--primary); padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
@@ -28,7 +28,7 @@
 
   <!-- Reader Header -->
   <div class="reader-header">
-    <a href="./index.html" class="site-logo" style="flex-shrink:0">
+    <a href="../index.html" class="site-logo" style="flex-shrink:0">
       <div class="logo-icon" style="width:32px;height:32px;font-size:16px">M</div>
     </a>
     <div class="reader-title" id="reader-title">Đang tải...</div>
@@ -53,7 +53,7 @@
     <button class="btn-nav" id="btn-next-2" onclick="nextChapter()">Chapter Sau ▶</button>
   </div>
 
-  <script src="./js/config.js"></script>
+  <script src="../js/config.js"></script>
   <script>
     const params     = new URLSearchParams(window.location.search);
     const chapterId  = params.get('id');
@@ -62,7 +62,7 @@
     let mangaSlug    = '';
 
     async function loadChapter() {
-      if (!chapterId) { window.location.href = '/index.html'; return; }
+      if (!chapterId) { window.location.href = '../index.html'; return; }
       try {
         const res = await request(`/chapters/${chapterId}`);
         const ch  = res.data;
@@ -70,7 +70,7 @@
 
         document.title = `${ch.manga.title} - Chapter ${ch.chapterNumber} | MangaWorld`;
         document.getElementById('reader-title').innerHTML =
-          `<a href="/pages/manga-detail.html?slug=${ch.manga.slug}" style="color:var(--accent)">${ch.manga.title}</a>
+          `<a href="../pages/manga-detail.html?slug=${ch.manga.slug}" style="color:var(--accent)">${ch.manga.title}</a>
            <span> / Chapter ${ch.chapterNumber}</span>`;
 
         // Render ảnh
@@ -116,18 +116,18 @@
     }
 
     function prevChapter() {
-      if (currentIndex > 0) window.location.href = `/pages/read.html?id=${allChapters[currentIndex - 1]._id}`;
+      if (currentIndex > 0) window.location.href = `../pages/read.html?id=${allChapters[currentIndex - 1]._id}`;
     }
 
     function nextChapter() {
-      if (currentIndex < allChapters.length - 1) window.location.href = `/pages/read.html?id=${allChapters[currentIndex + 1]._id}`;
+      if (currentIndex < allChapters.length - 1) window.location.href = `../pages/read.html?id=${allChapters[currentIndex + 1]._id}`;
     }
 
-    function goToChapter(id) { window.location.href = `/pages/read.html?id=${id}`; }
+    function goToChapter(id) { window.location.href = `../pages/read.html?id=${id}`; }
 
     function goBack() {
-      if (mangaSlug) window.location.href = `/pages/manga-detail.html?slug=${mangaSlug}`;
-      else window.location.href = '/index.html';
+      if (mangaSlug) window.location.href = `../pages/manga-detail.html?slug=${mangaSlug}`;
+      else window.location.href = '../index.html';
     }
 
     loadChapter();

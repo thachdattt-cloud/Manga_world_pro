@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top Manga - MangaWorld</title>
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="../css/style.css" />
   <style>
     .top-list { display: flex; flex-direction: column; gap: 12px; }
     .top-item { display: flex; align-items: center; gap: 16px; background: var(--surface); border-radius: 10px; padding: 12px 16px; cursor: pointer; transition: background .2s; }
@@ -24,7 +24,7 @@
 <body>
   <header class="site-header">
     <div class="header-main">
-      <a href="./index.html" class="site-logo">
+      <a href="../index.html" class="site-logo">
         <div class="logo-icon">M</div>
         <div class="logo-text">MANGA<span>WORLD</span></div>
       </a>
@@ -32,9 +32,9 @@
     </div>
     <nav class="header-nav">
       <div class="header-nav-inner">
-        <a href="./index.html" class="nav-link">Trang Chủ</a>
-        <a href="./pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
-        <a href="top.html" class="nav-link active nav-hot">★ Top Manga</a>
+        <a href="../index.html" class="nav-link">Trang Chủ</a>
+        <a href="../pages/manga-list.html" class="nav-link">Tất Cả Manga</a>
+        <a href="../pages/top.html" class="nav-link active nav-hot">★ Top Manga</a>
       </div>
     </nav>
   </header>
@@ -54,8 +54,8 @@
     </div>
   </footer>
 
-  <script src="./js/config.js"></script>
-  <script src="./js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
   <script>
     async function loadTop() {
       try {
@@ -63,7 +63,7 @@
         const el  = document.getElementById('top-list');
         if (!res.data.length) { el.innerHTML = '<p style="color:var(--text-muted)">Chưa có dữ liệu</p>'; return; }
         el.innerHTML = res.data.map((m, i) => `
-          <div class="top-item" onclick="window.location.href='/pages/manga-detail.html?slug=${m.slug}'">
+          <div class="top-item" onclick="window.location.href='../pages/manga-detail.html?slug=${m.slug}'">
             <div class="top-rank rank-${i+1}">${i + 1}</div>
             <div class="top-cover">
               ${m.cover ? `<img src="${m.cover}" alt="${m.title}">` : m.title}

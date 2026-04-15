@@ -14,19 +14,25 @@ const PORT = process.env.PORT || 3005;
 connect();
 
 // Security Middlewares
-// Tắt bớt các lớp chặn nghiêm ngặt của helmet để test cho dễ
 app.use(helmet({
   crossOriginResourcePolicy: false,
   contentSecurityPolicy: false,
 }));
-app.use(cors()); // Cho phép tất cả các nguồn truy cập
 
-// Rate Limiting (Chống spam request)
+// CORS - cho phép frontend kết nối
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
+// Rate Limiting
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, max: 200,
+  windowMs: 15 * 60 * 1000,
+  max: 200,
   message: { success: false, message: 'Quá nhiều request, thử lại sau 15 phút!' },
 });
-app.use('/api', limiter); // Chỉ áp dụng giới hạn cho các link API
+app.use('/api', limiter);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel - MangaWorld</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="../css/style.css" />
   <style>
     .admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
     .sidebar { background: var(--dark-2); border-right: 1px solid var(--border); padding: 20px 0; position: fixed; top: 0; left: 0; bottom: 0; width: 220px; z-index: 10; }
@@ -67,7 +67,7 @@
       <a href="#" onclick="showTab('manga')"><span class="icon">📚</span> Quản lý Manga</a>
       <a href="#" onclick="showTab('chapter')"><span class="icon">📖</span> Quản lý Chapter</a>
       <a href="#" onclick="showTab('users')"><span class="icon">👤</span> Quản lý User</a>
-      <a href="./index.html" style="margin-top:auto;position:absolute;bottom:20px;width:180px"><span class="icon">🏠</span> Về Trang Chủ</a>
+      <a href="../index.html" style="margin-top:auto;position:absolute;bottom:20px;width:180px"><span class="icon">🏠</span> Về Trang Chủ</a>
     </nav>
   </div>
 
@@ -174,14 +174,14 @@
   </div>
 </div>
 
-<script src="./js/config.js"></script>
-<script src="./js/main.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/main.js"></script>
 <script>
   // Kiểm tra admin
   const user = getUser();
   if (!user || user.role !== 'admin') {
     alert('Bạn không có quyền truy cập trang này!');
-    window.location.href = '/index.html';
+    window.location.href = '../index.html';
   }
 
   let allMangas = [];

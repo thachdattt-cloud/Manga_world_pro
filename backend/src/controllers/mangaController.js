@@ -32,11 +32,21 @@ const getAll = async (req, res) => {
   }
 };
 
+// GET /api/mangas/top?limit=10
+// PHẢI đứng TRƯỚC /:slug để không bị match sai
+const getTop = async (req, res) => {
+  try {
+    const { limit = 10 } = req.query;
+    const mangas = await Manga.find().sort({ views: -1 }).limit(Number(limit));
+    res.json({ success: true, data: mangas });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // GET /api/mangas/:slug
-// GET /api/mangas/:slug (Tối ưu tăng view)
 const getOne = async (req, res) => {
   try {
-    // Tìm và tăng view trong 1 câu lệnh, không làm thay đổi updatedAt
     const manga = await Manga.findOneAndUpdate(
       { slug: req.params.slug },
       { $inc: { views: 1 } },
@@ -57,13 +67,16 @@ const create = async (req, res) => {
   try {
     const { title, slug, description, cover, author, genres, status } = req.body;
 
-    if (!title ) {
+    if (!title) {
       return res.status(400).json({ success: false, message: 'Thiếu title' });
     }
 
-    const existed = await Manga.findOne({ slug });
-    if (existed) {
-      return res.status(400).json({ success: false, message: 'Slug đã tồn tại' });
+    // Kiểm tra slug trùng nếu truyền vào
+    if (slug) {
+      const existed = await Manga.findOne({ slug });
+      if (existed) {
+        return res.status(400).json({ success: false, message: 'Slug đã tồn tại' });
+      }
     }
 
     const manga = await Manga.create({ title, slug, description, cover, author, genres, status });
@@ -97,17 +110,6 @@ const remove = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Không tìm thấy manga' });
     }
     res.json({ success: true, message: 'Xóa manga thành công' });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-};
-
-// GET /api/mangas/top?limit=10
-const getTop = async (req, res) => {
-  try {
-    const { limit = 10 } = req.query;
-    const mangas = await Manga.find().sort({ views: -1 }).limit(Number(limit));
-    res.json({ success: true, data: mangas });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

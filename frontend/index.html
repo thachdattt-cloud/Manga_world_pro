@@ -130,6 +130,8 @@
     </div>
   </footer>
 
+  <script src="./js/config.js"></script>
+  <script src="./js/main.js"></script>
   <script>
     async function loadTopManga() {
       try {
@@ -153,10 +155,10 @@
       }
     }
 
-    loadTopManga();
-    loadNewManga();
+    document.addEventListener('DOMContentLoaded', () => {
+      loadTopManga();
+      loadNewManga();
+    });
   </script>
-  <script src="./js/config.js"></script>
-<script src="./js/main.js"></script>
 </body>
 </html>
