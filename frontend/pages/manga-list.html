@@ -43,10 +43,10 @@
     <nav class="header-nav">
       <div class="header-nav-inner">
         <a href="../index.html" class="nav-link">Trang Chủ</a>
-        <a href="../pages/manga-list.html" class="nav-link active">Tất Cả Manga</a>
-        <a href="../pages/manga-list.html?status=ongoing" class="nav-link">Đang Ra <span class="badge">HOT</span></a>
-        <a href="../pages/manga-list.html?status=completed" class="nav-link">Hoàn Thành</a>
-        <a href="../pages/top.html" class="nav-link nav-hot">★ Top Manga</a>
+        <a href="manga-list.html" class="nav-link active">Tất Cả Manga</a>
+        <a href="manga-list.html?status=ongoing" class="nav-link">Đang Ra <span class="badge">HOT</span></a>
+        <a href="manga-list.html?status=completed" class="nav-link">Hoàn Thành</a>
+        <a href="top.html" class="nav-link nav-hot">★ Top Manga</a>
       </div>
     </nav>
   </header>
@@ -138,6 +138,28 @@
     if (params.get('status') === 'completed') document.getElementById('page-title').textContent = 'Manga Hoàn Thành';
 
     loadManga();
+    // Tự động set active nav dựa theo URL hiện tại
+function setActiveNav() {
+  const currentStatus = params.get('status');
+  const navLinks = document.querySelectorAll('.nav-link');
+  
+  navLinks.forEach(link => link.classList.remove('active'));
+
+  if (currentStatus === 'ongoing') {
+    // Active "Đang Ra"
+    document.querySelectorAll('.nav-link')[2].classList.add('active');
+  } else if (currentStatus === 'completed') {
+    // Active "Hoàn Thành"
+    document.querySelectorAll('.nav-link')[3].classList.add('active');
+  } else {
+    // Active "Tất Cả Manga"
+    document.querySelectorAll('.nav-link')[1].classList.add('active');
+  }
+}
+
+setActiveNav();
+loadManga();
   </script>
+  
 </body>
 </html>

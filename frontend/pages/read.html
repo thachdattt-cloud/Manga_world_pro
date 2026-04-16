@@ -54,6 +54,7 @@
   </div>
 
   <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
   <script>
     const params     = new URLSearchParams(window.location.search);
     const chapterId  = params.get('id');
@@ -91,21 +92,31 @@
       }
     }
 
-    async function loadChapterList(mangaId, currentNum) {
-      try {
-        const res = await request(`/mangas/${mangaId}/chapters`);
-        allChapters  = res.data.reverse(); // tăng dần
-        currentIndex = allChapters.findIndex(c => c.chapterNumber === currentNum);
+   async function loadChapterList(mangaId, currentNum) {
+  try {
+    const res = await request(`/mangas/${mangaId}/chapters`);
+    
+    // 1. Sắp xếp tăng dần theo số chương để nút "Sau" luôn nhảy đến chương lớn hơn
+    allChapters = res.data.sort((a, b) => a.chapterNumber - b.chapterNumber);
+    
+    // 2. Ép kiểu Number để so sánh chính xác tuyệt đối
+    currentIndex = allChapters.findIndex(c => Number(c.chapterNumber) === Number(currentNum));
 
-        const select = document.getElementById('chapter-select');
-        select.innerHTML = allChapters.map((c, i) =>
-          `<option value="${c._id}" ${i === currentIndex ? 'selected' : ''}>Chapter ${c.chapterNumber}</option>`
-        ).join('');
+    console.log("Mảng chapters:", allChapters); // Kiểm tra mảng có dữ liệu không
+    console.log("Vị trí hiện tại:", currentIndex); // Nếu ra -1 là vẫn sai ID hoặc Number
 
-        updateNavButtons();
-      } catch (e) {}
+    const select = document.getElementById('chapter-select');
+    if (select) {
+      select.innerHTML = allChapters.map((c, i) =>
+        `<option value="${c._id}" ${i === currentIndex ? 'selected' : ''}>Chapter ${c.chapterNumber}</option>`
+      ).join('');
     }
 
+    updateNavButtons();
+  } catch (e) {
+    console.error("Lỗi loadChapterList:", e);
+  }
+}
     function updateNavButtons() {
       const hasPrev = currentIndex > 0;
       const hasNext = currentIndex < allChapters.length - 1;

@@ -2,9 +2,14 @@ const API_URL = 'http://localhost:3005/api';
 
 const getToken = () => localStorage.getItem('token');
 const getUser  = () => JSON.parse(localStorage.getItem('user') || 'null');
-const setAuth  = (data) => {
+const setAuth = (data) => {
   localStorage.setItem('token', data.token);
-  localStorage.setItem('user', JSON.stringify(data));
+  localStorage.setItem('user', JSON.stringify({
+    _id: data._id,
+    username: data.username,
+    email: data.email,
+    role: data.role,
+  }));
 };
 const clearAuth = () => {
   localStorage.removeItem('token');
