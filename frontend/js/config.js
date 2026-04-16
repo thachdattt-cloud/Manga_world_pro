@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3005/api';
+const API_URL = 'https://manga-world-pro.onrender.com/api'
 
 const getToken = () => localStorage.getItem('token');
 const getUser  = () => JSON.parse(localStorage.getItem('user') || 'null');
