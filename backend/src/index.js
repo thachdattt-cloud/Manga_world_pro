@@ -6,12 +6,14 @@ const rateLimit = require('express-rate-limit');
 const { connect } = require('./config/db');
 const routes = require('./routes');
 const { errorHandler, notFound } = require('./middlewares/errorHandler');
+const morgan=require('morgan');
 
 const app = express();
 const PORT = process.env.PORT || 3005;
 
 // Kết nối Database
 connect();
+app.use('morgan');
 
 // Security Middlewares
 app.use(helmet({
@@ -40,9 +42,9 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/api', routes);
 
-app.get('/', (req, res) => {
-  res.json({ success: true, message: '🎉 MangaWorld API is running!', version: '1.0.0' });
-});
+// app.get('/', (req, res) => {
+//   res.json({ success: true, message: '🎉 MangaWorld API is running!', version: '1.0.0' });
+// });
 
 // Error Handling
 app.use(notFound);

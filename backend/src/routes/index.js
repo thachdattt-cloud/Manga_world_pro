@@ -18,7 +18,7 @@ router.get('/mangas',          mangaController.getAll);
 // QUAN TRỌNG: /mangas/top phải đứng TRƯỚC /mangas/:slug
 router.get('/mangas/top',      mangaController.getTop);
 router.get('/mangas/:slug',    mangaController.getOne);
-router.post('/mangas',         protect, adminOnly, mangaController.create);
+router.post('/mangas',         protect('admin'), mangaController.create);
 router.put('/mangas/:id',      protect, adminOnly, mangaController.update);
 router.delete('/mangas/:id',   protect, adminOnly, mangaController.remove);
 
