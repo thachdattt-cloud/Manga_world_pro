@@ -13,7 +13,6 @@ function renderHeader() {
   const authEl = document.getElementById('header-auth');
   if (!authEl) return;
 
-  // Tính đúng path tới admin.html
   const isInPages = window.location.pathname.includes('/pages/');
   const adminPath = isInPages ? 'admin.html' : 'pages/admin.html';
 
@@ -82,4 +81,37 @@ function renderMangaCard(manga) {
       </div>
       <div class="manga-info">
         <span class="status-badge status-${manga.status}">${manga.status === 'ongoing' ? 'Đang ra' : 'Hoàn thành'}</span>
-        <div class="manga-name">${manga.title
+        <div class="manga-name">${manga.title}</div>
+        <div class="manga-views">👁 ${formatViews(manga.views)} lượt xem</div>
+      </div>
+    </div>
+  `;
+}
+
+function getBasePath() {
+  return window.location.pathname.includes('/pages/') ? '' : 'pages/';
+}
+
+function renderPagination(pagination, onPageChange) {
+  const el = document.getElementById('pagination');
+  if (!el) return;
+  let html = '';
+  for (let i = 1; i <= pagination.totalPages; i++) {
+    html += `<button class="page-btn ${i === pagination.page ? 'active' : ''}" onclick="(${onPageChange})(${i})">${i}</button>`;
+  }
+  el.innerHTML = html;
+}
+
+// ===== CHỈ 1 DOMContentLoaded =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderHeader();
+  initSearch();
+
+  const path = window.location.pathname;
+
+  if (path.includes('index.html') || path === '/' || path.endsWith('/')) {
+    console.log("Đang chạy logic Trang Chủ...");
+  } else if (path.includes('admin.html')) {
+    console.log("Đang chạy logic Trang Admin...");
+  }
+});
