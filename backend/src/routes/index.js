@@ -6,7 +6,7 @@ const mangaController   = require('../controllers/mangaController');
 const chapterController = require('../controllers/chapterController');
 const commentController = require('../controllers/commentController');
 const userController    = require('../controllers/userController');
-const { protect, adminOnly } = require('../middlewares/auth');
+const { protect } = require('../middlewares/auth');
 
 // ==================== AUTH ====================
 router.post('/auth/register', authController.register);
@@ -15,12 +15,12 @@ router.get('/auth/me',        protect, authController.getMe);
 
 // ==================== MANGA ====================
 router.get('/mangas',          mangaController.getAll);
-// QUAN TRỌNG: /mangas/top phải đứng TRƯỚC /mangas/:slug
+
 router.get('/mangas/top',      mangaController.getTop);
 router.get('/mangas/:slug',    mangaController.getOne);
 router.post('/mangas',         protect('admin'), mangaController.create);
-router.put('/mangas/:id',      protect, adminOnly, mangaController.update);
-router.delete('/mangas/:id',   protect, adminOnly, mangaController.remove);
+router.put('/mangas/:id',      protect('admin'), mangaController.update);
+router.delete('/mangas/:id',   protect('admin'), mangaController.remove);
 
 // ==================== CHAPTER ====================
 router.get('/mangas/:mangaId/chapters', chapterController.getByManga);
